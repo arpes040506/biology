@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+ * Typography Contract (User Requirement):
+ * - English / Latin characters & symbols: Arial
+ * - Korean (Hangul): Noto Sans KR
+ * Putting Arial first in the font stack ensures Latin glyphs use Arial while
+ * Hangul automatically falls back to Noto Sans KR, and `.font-en` enforces Arial
+ * explicitly on English terms and chemical formulas.
+ */
+@layer base {
+  :root {
+    --font-study: "Arial", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-en: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+    --font-ko: "Noto Sans KR", sans-serif;
+  }
+
+  html {
+    font-family: var(--font-study);
+    background-color: #faf9f6;
+    color: #18181b;
+    scroll-behavior: smooth;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-study);
+    margin: 0;
+    background-color: #faf9f6;
+    color: #18181b;
+    word-break: keep-all;
+  }
+}
+
+.font-en {
+  font-family: var(--font-en);
+  letter-spacing: 0.01em;
+}
+
+.font-ko {
+  font-family: var(--font-ko);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native Vector Print-to-PDF Styling (A4 Academic Monograph) */
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 16mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-chapter-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-chapter-break:first-child {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

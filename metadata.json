@@ -1,0 +1,6 @@
+{
+  "name": "생명과학 기말고사 정리본",
+  "description": "경상국립대학교 생명과학 기말고사 6개 단원 핵심 정리본(필기·출제 포인트 반영) 및 PDF 다운로드",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
